@@ -496,10 +496,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#java-springboot" class="md-nav__link">
+  <a href="#java-spring-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Java &amp; Springboot
+        Java &amp; Spring Boot
       
     </span>
   </a>
@@ -582,10 +582,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#java-springboot" class="md-nav__link">
+  <a href="#java-spring-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Java &amp; Springboot
+        Java &amp; Spring Boot
       
     </span>
   </a>
@@ -639,15 +639,15 @@
 <p>My machine runs NixOS, so Nix already manages my tools. <a href="https://devenv.sh">devenv</a> lets me declare the ones this project needs in <code>devenv.nix</code>, currently a JDK, Maven and MkDocs.</p>
 <p><code>devenv.lock</code> pins the exact versions. Anyone who clones the repo gets the same tools, and so does CI. Nothing is installed globally, so other projects can use a different JDK.</p>
 <p>The cost is that contributors need Nix. Without it, they can install the tools themselves, but the versions may drift.</p>
-<h2 id="java-springboot">Java &amp; Springboot</h2>
+<h2 id="java-spring-boot">Java &amp; Spring Boot</h2>
+<p>I would have liked to use Rust, but I use Java and Spring Boot at work, and the ecosystem is mature. So it is the sensible choice.</p>
+<p>The root <code>pom.xml</code> holds the shared versions and build rules. The application lives in the <code>gateway</code> module, and any module added later inherits the same rules.</p>
+<p>Two of those rules fail the build:</p>
 <ul>
-<li>use it for work</li>
-<li>mature ecosystem</li>
-<li>would have liked to use rust</li>
-<li>root pom</li>
-<li>spotless</li>
-<li>Specify + Nullaway</li>
+<li><a href="https://github.com/diffplug/spotless">Spotless</a> rejects code that isn't in google-java-format, so diffs only show real changes.</li>
+<li><a href="https://github.com/uber/NullAway">NullAway</a> rejects code that could dereference a null. Types are non-null unless marked with <a href="https://jspecify.dev">JSpecify's</a> <code>@Nullable</code>.</li>
 </ul>
+<p>The cost is some setup. NullAway runs inside the compiler through <a href="https://errorprone.info">Error Prone</a>, which needs the JDK flags in <code>.mvn/jvm.config</code>. Every new package also needs a <code>package-info.java</code> marked <code>@NullMarked</code>.</p>
 <h2 id="the-bank-gateway">The bank gateway</h2>
 <h2 id="mkdocs">MkDocs</h2>
 <p><a href="https://www.mkdocs.org">MkDocs</a> turns the Markdown in <code>docs/</code> into a searchable site, with the <a href="https://squidfunk.github.io/mkdocs-material/">Material</a> theme. The files still read well on GitHub, and docs change in the same commit as the code.</p>
