@@ -1,0 +1,27 @@
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0b5fd0;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #111214;
+  --md-primary-fg-color: #111214;
+  --md-code-bg-color: #1b1d20;
+  --md-typeset-a-color: #7db2ff;
+}
+
+.md-header,
+.md-header--shadow {
+  box-shadow: 0 1px 0 var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
