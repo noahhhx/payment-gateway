@@ -4,6 +4,10 @@ A learning exercise based on *benx421's* [Backend Engineer Path](https://github.
 
 The intention is obviously for this not be done with AI, this is a slightly different take on it. It would be easy to say "hey claude solve the problem in this repo" and we would get a half baked, mostly correct implementation. The same holds for many tasks we now have to do in our jobs. This repo instead takes an approach that gives a better understanding of the problem and gives us more confidence we are solving the problem at hand.
 
+## Setup
+
+Install [devenv](https://devenv.sh/getting-started/), then run `devenv shell` to get the JDK and Maven. If you use [direnv](https://direnv.net), run `direnv allow` once to load them whenever you enter the directory.
+
 ## Documentation
 
 - [Notes](docs/notes/README.md): a record of the approaches I take as I progress through the project.
