@@ -8,6 +8,16 @@ The intention is obviously for this not be done with AI, this is a slightly diff
 
 Install [devenv](https://devenv.sh/getting-started/), then run `devenv shell` to get the JDK, Maven and MkDocs. If you use [direnv](https://direnv.net), run `direnv allow` once to load them whenever you enter the directory.
 
+## Build and run
+
+In the devenv shell:
+
+```sh
+mvn verify                         # compile, test and check formatting
+mvn spotless:apply                 # fix formatting
+mvn -pl gateway spring-boot:run    # start on localhost:8080
+```
+
 ## Documentation
 
 Read the docs at [noahhhx.github.io/payment-gateway](https://noahhhx.github.io/payment-gateway/). To preview changes, run `mkdocs serve` in the devenv shell.

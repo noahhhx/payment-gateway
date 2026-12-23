@@ -8,14 +8,18 @@ My machine runs NixOS, so Nix already manages my tools. [devenv](https://devenv.
 
 The cost is that contributors need Nix. Without it, they can install the tools themselves, but the versions may drift.
 
-## Java & Springboot
+## Java & Spring Boot
 
-- use it for work
-- mature ecosystem
-- would have liked to use rust
-- root pom
-- spotless
-- Specify + Nullaway
+I would have liked to use Rust, but I use Java and Spring Boot at work, and the ecosystem is mature. So it is the sensible choice.
+
+The root `pom.xml` holds the shared versions and build rules. The application lives in the `gateway` module, and any module added later inherits the same rules.
+
+Two of those rules fail the build:
+
+- [Spotless](https://github.com/diffplug/spotless) rejects code that isn't in google-java-format, so diffs only show real changes.
+- [NullAway](https://github.com/uber/NullAway) rejects code that could dereference a null. Types are non-null unless marked with [JSpecify's](https://jspecify.dev) `@Nullable`.
+
+The cost is some setup. NullAway runs inside the compiler through [Error Prone](https://errorprone.info), which needs the JDK flags in `.mvn/jvm.config`. Every new package also needs a `package-info.java` marked `@NullMarked`.
 
 ## The bank gateway
 
