@@ -8,6 +8,8 @@ The intention is obviously for this not be done with AI, this is a slightly diff
 
 Install [devenv](https://devenv.sh/getting-started/), then run `devenv shell` to get the JDK, Maven and MkDocs. If you use [direnv](https://direnv.net), run `direnv allow` once to load them whenever you enter the directory.
 
+The mock bank is a git submodule and runs in [Docker](https://docs.docker.com/get-docker/). Run `git submodule update --init` once to fetch it.
+
 ## Build and run
 
 In the devenv shell:
@@ -17,6 +19,15 @@ mvn verify                         # compile, test and check formatting
 mvn spotless:apply                 # fix formatting
 mvn -pl gateway spring-boot:run    # start on localhost:8080
 ```
+
+To run the mock bank:
+
+```sh
+docker compose up -d --wait        # start on localhost:8787
+docker compose down                # stop, add -v to wipe its data
+```
+
+Its API docs are at [localhost:8787/docs](http://localhost:8787/docs).
 
 ## Documentation
 

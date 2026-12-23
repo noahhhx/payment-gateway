@@ -21,7 +21,11 @@ Two of those rules fail the build:
 
 The cost is some setup. NullAway runs inside the compiler through [Error Prone](https://errorprone.info), which needs the JDK flags in `.mvn/jvm.config`. Every new package also needs a `package-info.java` marked `@NullMarked`.
 
-## The bank gateway
+## The mock bank
+
+The exercise provides a [mock bank](https://github.com/benx421/payment-gateway/tree/main/bank) for the gateway to call. It is a git submodule in `mock-bank/`, which pins the exact commit and keeps the author's code separate from mine.
+
+The root `compose.yaml` includes the bank's own Compose file, so `docker compose up` works from the root without a second copy of its config.
 
 ## MkDocs
 
