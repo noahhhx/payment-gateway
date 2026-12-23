@@ -507,10 +507,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-bank-gateway" class="md-nav__link">
+  <a href="#the-mock-bank" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The bank gateway
+        The mock bank
       
     </span>
   </a>
@@ -593,10 +593,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-bank-gateway" class="md-nav__link">
+  <a href="#the-mock-bank" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The bank gateway
+        The mock bank
       
     </span>
   </a>
@@ -648,7 +648,9 @@
 <li><a href="https://github.com/uber/NullAway">NullAway</a> rejects code that could dereference a null. Types are non-null unless marked with <a href="https://jspecify.dev">JSpecify's</a> <code>@Nullable</code>.</li>
 </ul>
 <p>The cost is some setup. NullAway runs inside the compiler through <a href="https://errorprone.info">Error Prone</a>, which needs the JDK flags in <code>.mvn/jvm.config</code>. Every new package also needs a <code>package-info.java</code> marked <code>@NullMarked</code>.</p>
-<h2 id="the-bank-gateway">The bank gateway</h2>
+<h2 id="the-mock-bank">The mock bank</h2>
+<p>The exercise provides a <a href="https://github.com/benx421/payment-gateway/tree/main/bank">mock bank</a> for the gateway to call. It is a git submodule in <code>mock-bank/</code>, which pins the exact commit and keeps the author's code separate from mine.</p>
+<p>The root <code>compose.yaml</code> includes the bank's own Compose file, so <code>docker compose up</code> works from the root without a second copy of its config.</p>
 <h2 id="mkdocs">MkDocs</h2>
 <p><a href="https://www.mkdocs.org">MkDocs</a> turns the Markdown in <code>docs/</code> into a searchable site, with the <a href="https://squidfunk.github.io/mkdocs-material/">Material</a> theme. The files still read well on GitHub, and docs change in the same commit as the code.</p>
 
