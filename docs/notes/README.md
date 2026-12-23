@@ -7,3 +7,5 @@ The intention is obviously for this not be done with AI, this is a slightly diff
 This notes directory will keep a record of the approaches taken as I progress through the project.
 
 ## Contents
+
+- [Initial setup](00-setup.md): the tools the project uses and why I chose them.

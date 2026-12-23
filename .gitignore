@@ -3,3 +3,6 @@
 devenv.local.nix
 devenv.local.yaml
 .direnv/
+
+# MkDocs build
+site/

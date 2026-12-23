@@ -6,9 +6,11 @@ The intention is obviously for this not be done with AI, this is a slightly diff
 
 ## Setup
 
-Install [devenv](https://devenv.sh/getting-started/), then run `devenv shell` to get the JDK and Maven. If you use [direnv](https://direnv.net), run `direnv allow` once to load them whenever you enter the directory.
+Install [devenv](https://devenv.sh/getting-started/), then run `devenv shell` to get the JDK, Maven and MkDocs. If you use [direnv](https://direnv.net), run `direnv allow` once to load them whenever you enter the directory.
 
 ## Documentation
+
+Read the docs at [noahhhx.github.io/payment-gateway](https://noahhhx.github.io/payment-gateway/). To preview changes, run `mkdocs serve` in the devenv shell.
 
 - [Notes](docs/notes/README.md): a record of the approaches I take as I progress through the project.
 - [Design](docs/design/README.md): requirements, architecture, and decisions.

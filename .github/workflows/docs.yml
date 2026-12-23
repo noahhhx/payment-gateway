@@ -1,0 +1,40 @@
+name: Docs
+
+on:
+  pull_request:
+    paths: &paths [docs/**, mkdocs.yml, devenv.*, .github/workflows/docs.yml]
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions: {}
+
+# Every deploy writes gh-pages; never let two race.
+concurrency:
+  group: docs-${{ github.ref }}
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # gh-deploy pushes to gh-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gh-deploy commits on top of gh-pages
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: devenv
+      - run: nix profile add nixpkgs#devenv
+      - name: Build
+        if: github.ref != 'refs/heads/main'
+        run: devenv shell -- mkdocs build --strict
+      - name: Deploy
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          devenv shell -- mkdocs gh-deploy --strict
