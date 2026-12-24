@@ -9,3 +9,4 @@ This notes directory will keep a record of the approaches taken as I progress th
 ## Contents
 
 - [Initial setup](00-setup.md): the tools the project uses and why I chose them.
+- [The bank](01-the-bank.md): why I test the bank's failures with a script, what it found, and what that means for the gateway.

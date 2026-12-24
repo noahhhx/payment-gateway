@@ -1,0 +1,23 @@
+# Compose override for experiments/bank.py: a throwaway bank on 127.0.0.1:8788.
+# Every name differs from the bank on 8787, so the two never share anything.
+# The chaos settings come from the environment that bank.py sets for each group of experiments.
+services:
+  postgres:
+    container_name: bankprobe-pg
+    ports: !reset []
+  bank-api:
+    container_name: bankprobe-api
+    environment:
+      FAILURE_RATE: ${FAILURE_RATE:-0}
+      MIN_LATENCY_MS: ${MIN_LATENCY_MS:-0}
+      MAX_LATENCY_MS: ${MAX_LATENCY_MS:-0}
+      AUTH_EXPIRY_HOURS: ${AUTH_EXPIRY_HOURS:-168}
+    ports: !override ["127.0.0.1:8788:8080"]
+networks:
+  bank-network:
+    name: bankprobe-net
+volumes:
+  postgres_data:
+    name: bankprobe-pg
+  air_tmp:
+    name: bankprobe-air
